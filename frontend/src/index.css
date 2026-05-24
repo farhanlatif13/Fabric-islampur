@@ -1,0 +1,216 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ══════════════════════════════════════════════════
+   Fabricloop BD — Design System (Supabase-inspired)
+   ══════════════════════════════════════════════════ */
+
+:root {
+  --sb-bg: #171717;
+  --sb-bg-deep: #0f0f0f;
+  --sb-surface: #1b1b1b;
+  --sb-surface-2: rgba(41, 41, 41, 0.84);
+  --sb-border-subtle: #242424;
+  --sb-border: #2e2e2e;
+  --sb-border-strong: #363636;
+  --sb-border-green: rgba(62, 207, 142, 0.3);
+  --sb-text: #fafafa;
+  --sb-text-secondary: #b4b4b4;
+  --sb-text-muted: #898989;
+  --sb-green: #3ecf8e;
+  --sb-green-link: #00c573;
+
+  --font-sans: "Circular", "Circular Std", "Inter", "Helvetica Neue",
+    Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+  --font-mono: "Source Code Pro", "Office Code Pro", Menlo, Monaco, Consolas,
+    monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--sb-bg);
+  color: var(--sb-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Buttons ──────────────────────────────────── */
+
+.sb-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.14;
+  color: var(--sb-text);
+  background: var(--sb-bg-deep);
+  border: 1px solid var(--sb-text);
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+.sb-btn-primary:hover {
+  background: #1a1a1a;
+}
+
+.sb-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.14;
+  color: var(--sb-text);
+  background: var(--sb-bg-deep);
+  border: 1px solid var(--sb-border);
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+.sb-btn-secondary:hover {
+  border-color: var(--sb-border-strong);
+}
+
+/* ─── Cards & Panels ──────────────────────────── */
+
+.sb-card {
+  background: rgba(23, 23, 23, 0.92);
+  border: 1px solid var(--sb-border);
+  border-radius: 16px;
+}
+
+.sb-card-muted {
+  background: rgba(41, 41, 41, 0.84);
+  border: 1px solid var(--sb-border);
+  border-radius: 16px;
+}
+
+.sb-card-accent {
+  background: rgba(23, 23, 23, 0.92);
+  border: 1px solid var(--sb-border-green);
+  border-radius: 16px;
+}
+
+.sb-panel {
+  background: rgba(23, 23, 23, 0.92);
+  border: 1px solid var(--sb-border);
+  border-radius: 16px;
+}
+
+/* ─── Inputs ──────────────────────────────────── */
+
+.sb-input,
+.sb-select,
+.sb-textarea {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  color: var(--sb-text);
+  background: rgba(15, 15, 15, 0.84);
+  border: 1px solid var(--sb-border);
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.sb-input:focus,
+.sb-select:focus,
+.sb-textarea:focus {
+  border-color: var(--sb-green);
+  box-shadow: 0 0 0 1px rgba(62, 207, 142, 0.16);
+}
+.sb-input::placeholder,
+.sb-textarea::placeholder {
+  color: var(--sb-text-muted);
+}
+
+/* ─── Role Pill ───────────────────────────────── */
+
+.sb-role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--sb-border-green);
+  background: rgba(62, 207, 142, 0.08);
+  color: var(--sb-green);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  border-radius: 9999px;
+}
+
+/* ─── Labels ──────────────────────────────────── */
+
+.sb-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.33;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--sb-text-muted);
+}
+
+/* ─── Page Skins ──────────────────────────────── */
+
+.sb-dashboard-page {
+  min-height: 100vh;
+  background: radial-gradient(
+      circle at 12% 0%,
+      rgba(62, 207, 142, 0.1),
+      transparent 28rem
+    ),
+    radial-gradient(
+      circle at 88% 14%,
+      hsla(251, 63%, 63%, 0.08),
+      transparent 30rem
+    ),
+    var(--sb-bg);
+  color: var(--sb-text);
+}
+
+.sb-marketplace-page {
+  min-height: 100vh;
+  background: radial-gradient(
+      circle at 12% 0%,
+      rgba(62, 207, 142, 0.1),
+      transparent 28rem
+    ),
+    radial-gradient(
+      circle at 88% 14%,
+      hsla(251, 63%, 63%, 0.08),
+      transparent 30rem
+    ),
+    var(--sb-bg);
+  color: var(--sb-text);
+}
+
+/* ─── Sidebar ─────────────────────────────────── */
+
+.sb-sidebar-item-active {
+  background: rgba(62, 207, 142, 0.08) !important;
+  border: 1px solid var(--sb-border-green) !important;
+  color: var(--sb-green) !important;
+}
+
+/* ─── Marketplace Card ────────────────────────── */
+
+.sb-marketplace-card {
+  background: rgba(23, 23, 23, 0.92);
+  border: 1px solid var(--sb-border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+.sb-marketplace-card:hover {
+  border-color: var(--sb-border-green);
+  transform: translateY(-2px);
+}
