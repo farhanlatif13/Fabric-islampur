@@ -13,7 +13,7 @@ router.get('/', async (req: AuthRequest, res: Response) => {
       .orderBy('createdAt', 'desc')
       .get()
     const items = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }))
-    res.json({ items })
+    res.json({ watchlist: items })
   } catch (err) {
     res.status(500).json({ error: 'Failed to fetch watchlist' })
   }

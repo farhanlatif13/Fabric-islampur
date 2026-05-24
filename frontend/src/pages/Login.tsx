@@ -1,29 +1,67 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { Eye, EyeOff } from 'lucide-react'
+import { useNavigate, Link } from 'react-router-dom'
+import { Eye, EyeOff, Loader2 } from 'lucide-react'
+import { useAuth } from '../contexts/AuthContext'
+import { showToast } from '../components/Toast'
 
 export default function Login() {
   const navigate = useNavigate()
+  const { login, user } = useAuth()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
-  const [role, setRole] = useState<'BUYER' | 'SELLER' | 'ADMIN'>('BUYER')
+  const [submitting, setSubmitting] = useState(false)
+  const [formError, setFormError] = useState('')
 
-  const handleSubmit = (e: React.FormEvent) => {
+  if (user) {
+    const dest =
+      user.role === 'ADMIN' ? '/admin' : user.role === 'SELLER' ? '/seller-dashboard' : '/buyer-dashboard'
+    navigate(dest, { replace: true })
+  }
+
+  const validate = (): boolean => {
+    if (!email.trim()) {
+      setFormError('Email is required')
+      return false
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setFormError('Enter a valid email address')
+      return false
+    }
+    if (!password) {
+      setFormError('Password is required')
+      return false
+    }
+    if (password.length < 6) {
+      setFormError('Password must be at least 6 characters')
+      return false
+    }
+    return true
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (role === 'ADMIN') navigate('/admin')
-    else if (role === 'SELLER') navigate('/seller-dashboard')
-    else navigate('/buyer-dashboard')
+    setFormError('')
+    if (!validate()) return
+
+    setSubmitting(true)
+    try {
+      await login(email, password)
+      showToast('success', 'Signed in successfully')
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Login failed'
+      setFormError(msg)
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
     <div className="min-h-screen flex items-center justify-center relative overflow-hidden bg-[var(--sb-bg)]">
-      {/* Ambient glow */}
       <div className="absolute top-[-20%] left-[-10%] w-[600px] h-[600px] rounded-full bg-[var(--sb-green)] opacity-[0.06] blur-[120px]" />
       <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] rounded-full bg-purple-500 opacity-[0.05] blur-[120px]" />
 
       <div className="sb-card w-full max-w-md mx-4 p-8 relative z-10">
-        {/* Logo */}
         <div className="flex items-center justify-center gap-3 mb-8">
           <div className="w-10 h-10 rounded-xl bg-[var(--sb-green)] flex items-center justify-center text-black font-semibold">
             FL
@@ -38,20 +76,11 @@ export default function Login() {
           Sign in to your Fabricloop account
         </p>
 
-        {/* Demo role selector */}
-        <div className="flex justify-center gap-2 mb-6">
-          {(['BUYER', 'SELLER', 'ADMIN'] as const).map((r) => (
-            <button
-              key={r}
-              onClick={() => setRole(r)}
-              className={`sb-role-pill cursor-pointer transition-colors ${
-                role === r ? 'bg-[rgba(62,207,142,0.16)]' : ''
-              }`}
-            >
-              {r}
-            </button>
-          ))}
-        </div>
+        {formError && (
+          <div className="mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm text-center">
+            {formError}
+          </div>
+        )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
@@ -59,9 +88,11 @@ export default function Login() {
             <input
               type="email"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => { setEmail(e.target.value); setFormError('') }}
               placeholder="you@example.com"
               className="sb-input"
+              disabled={submitting}
+              autoComplete="email"
             />
           </div>
           <div>
@@ -70,9 +101,11 @@ export default function Login() {
               <input
                 type={showPassword ? 'text' : 'password'}
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                onChange={(e) => { setPassword(e.target.value); setFormError('') }}
                 placeholder="••••••••"
                 className="sb-input pr-10"
+                disabled={submitting}
+                autoComplete="current-password"
               />
               <button
                 type="button"
@@ -84,21 +117,20 @@ export default function Login() {
             </div>
           </div>
 
-          <button type="submit" className="sb-btn-primary w-full mt-2">
-            Sign In
+          <button type="submit" className="sb-btn-primary w-full mt-2" disabled={submitting}>
+            {submitting ? (
+              <><Loader2 className="w-4 h-4 animate-spin" /> Signing in...</>
+            ) : (
+              'Sign In'
+            )}
           </button>
         </form>
 
-        <div className="mt-6 text-center">
-          <a href="#" className="text-sm text-[var(--sb-green-link)] hover:underline">
-            Forgot password?
-          </a>
-        </div>
-        <p className="mt-4 text-center text-sm text-[var(--sb-text-muted)]">
+        <p className="mt-6 text-center text-sm text-[var(--sb-text-muted)]">
           Don&apos;t have an account?{' '}
-          <a href="#" className="text-[var(--sb-green-link)] hover:underline">
+          <Link to="/signup" className="text-[var(--sb-green-link)] hover:underline">
             Sign up
-          </a>
+          </Link>
         </p>
       </div>
     </div>
