@@ -30,7 +30,7 @@ async function request<T>(
     headers,
   })
 
-  if (res.status === 401) {
+  if (res.status === 401 && !path.startsWith('/auth/')) {
     clearToken()
     localStorage.removeItem('fl_user')
     window.location.href = '/login'
