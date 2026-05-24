@@ -91,6 +91,17 @@ app.use('/api/v1/expenses', expensesRoutes)
 app.use('/api/v1/purchases', purchasesRoutes)
 app.use('/api/v1/upload', uploadRoutes)
 
+// 404 handler
+app.use((_req, res) => {
+  res.status(404).json({ error: 'Not found' })
+})
+
+// Global error handler
+app.use((err: Error, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+  logger.error({ err }, 'Unhandled error')
+  res.status(500).json({ error: 'Internal server error' })
+})
+
 // Local dev server
 const PORT = parseInt(process.env.PORT || '4000', 10)
 if (process.env.NODE_ENV !== 'production') {
